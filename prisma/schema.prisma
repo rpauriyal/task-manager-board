@@ -1,0 +1,17 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Task {
+  id        String   @id @default(cuid())
+  title     String
+  priority  String   @default("Medium")
+  done      Boolean  @default(false)
+  isCompleted Boolean  @default(false)
+  userId    String
+  createdAt DateTime @default(now())
+}
